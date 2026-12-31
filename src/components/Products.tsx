@@ -26,9 +26,9 @@ export default function Products() {
   }, [filter, query]);
 
   return (
-    <section id="products" className="bg-white py-20 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col gap-5 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
+    <section id="products" className="products-section bg-white py-20 md:py-24">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="section-editorial-header mb-10 flex flex-col gap-5 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="mb-3 block text-xs font-bold tracking-wider text-[#8c6527]">
               نمونه‌کارهای تولید نگین‌باکس
@@ -44,8 +44,8 @@ export default function Products() {
           </p>
         </div>
 
-        <div className="mb-8 flex flex-col gap-4 border-b border-gray-100 pb-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap gap-2">
+        <div className="catalog-toolbar mb-8 flex flex-col gap-4 border-b border-gray-100 pb-6 md:flex-row md:items-center md:justify-between">
+          <div className="filter-pills-wrap flex flex-wrap gap-2">
             {(Object.keys(CATEGORY_LABELS) as Filter[]).map((category) => (
               <button
                 key={category}
@@ -63,7 +63,7 @@ export default function Products() {
             ))}
           </div>
 
-          <label className="relative block w-full md:max-w-xs">
+          <label className="search-box relative block w-full md:max-w-xs">
             <Search
               size={17}
               aria-hidden="true"
@@ -99,7 +99,7 @@ export default function Products() {
         ) : (
           <motion.div
             layout
-            className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7"
+            className="products-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7"
           >
             <AnimatePresence mode="popLayout">
               {filteredProducts.map((product) => (
@@ -110,9 +110,9 @@ export default function Products() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.25 }}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#eeeae2] bg-white transition-shadow hover:shadow-lg"
+                  className="product-card group flex flex-col overflow-hidden rounded-2xl border border-[#eeeae2] bg-white transition-shadow hover:shadow-lg"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[#f8f7f4]">
+                  <div className="card-media relative aspect-[4/3] overflow-hidden bg-[#f8f7f4]">
                     <img
                       src={product.image}
                       alt={product.imageAlt}
@@ -125,7 +125,7 @@ export default function Products() {
                       </span>
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col p-5">
+                  <div className="card-details flex flex-1 flex-col p-5">
                     <div className="mb-3 flex items-center justify-between gap-3 text-[11px] font-bold text-gray-400">
                       <span>{product.categoryLabel}</span>
                       <span>{product.metaIndicator}</span>
@@ -139,7 +139,7 @@ export default function Products() {
                     <button
                       type="button"
                       onClick={() => setSelectedProduct(product)}
-                      className="inline-flex w-full items-center justify-between rounded-xl border border-gray-200 px-4 py-3 text-sm font-medium text-[#1a1816] transition-colors hover:border-[#1a1816] hover:bg-[#1a1816] hover:text-white"
+                      className="card-cta-btn inline-flex w-full items-center justify-between rounded-xl border border-gray-200 px-4 py-3 text-sm font-medium text-[#1a1816] transition-colors hover:border-[#1a1816] hover:bg-[#1a1816] hover:text-white"
                     >
                       مشاهده جزئیات و سفارش
                       <ArrowLeft size={16} />
