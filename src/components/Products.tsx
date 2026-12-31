@@ -110,17 +110,7 @@ export default function Products() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.25 }}
-                  className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#eeeae2] bg-white transition-shadow hover:shadow-lg"
-                  onClick={() => setSelectedProduct(product)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      setSelectedProduct(product);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`مشاهده جزئیات ${product.name}`}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#eeeae2] bg-white transition-shadow hover:shadow-lg"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#f8f7f4]">
                     <img
@@ -148,10 +138,7 @@ export default function Products() {
                     </p>
                     <button
                       type="button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        setSelectedProduct(product);
-                      }}
+                      onClick={() => setSelectedProduct(product)}
                       className="inline-flex w-full items-center justify-between rounded-xl border border-gray-200 px-4 py-3 text-sm font-medium text-[#1a1816] transition-colors hover:border-[#1a1816] hover:bg-[#1a1816] hover:text-white"
                     >
                       مشاهده جزئیات و سفارش
