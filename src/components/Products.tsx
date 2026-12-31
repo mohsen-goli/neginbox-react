@@ -48,6 +48,21 @@ export default function Products() {
           </div>
         </div>
 
+        {/* Starting prices */}
+        <div className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-[#e5e2db] bg-[#f8f7f4] p-5">
+            <span className="text-xs text-gray-500">تخت باکس بدون جک، از</span>
+            <p className="mt-1 text-xl font-extrabold text-[#1a1816]">۲۰,۰۰۰,۰۰۰ تومان</p>
+          </div>
+          <div className="rounded-xl border border-[#e5e2db] bg-[#f8f7f4] p-5">
+            <span className="text-xs text-gray-500">تخت باکس جک‌دار، از</span>
+            <p className="mt-1 text-xl font-extrabold text-[#1a1816]">۳۲,۰۰۰,۰۰۰ تومان</p>
+          </div>
+          <p className="sm:col-span-2 text-xs leading-6 text-gray-500">
+            قیمت شروع برای ابعاد ۸۰ تا ۹۰ سانتی‌متر و بدون تاج است. قیمت دقیق با انتخاب ابعاد و داشتن یا نداشتن تاج محاسبه می‌شود؛ مدل تاج و پارچه هزینه اضافه ندارند.
+          </p>
+        </div>
+
         {/* Toolbar: Filters + Search */}
         <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-10 w-full border-b border-gray-100 pb-6">
           <div className="flex flex-wrap gap-2 w-full md:w-auto">
