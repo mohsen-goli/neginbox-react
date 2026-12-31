@@ -1,7 +1,6 @@
-// src/components/Products.tsx
-import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Search, ArrowLeft, X } from "lucide-react";
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowDownLeft, ArrowLeft, Search, X } from "lucide-react";
 import {
   products,
   CATEGORY_LABELS,
@@ -18,229 +17,218 @@ export default function Products() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   const filteredProducts = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return products.filter((p) => {
-      const matchesCategory = filter === "all" || p.category === filter;
-      const matchesSearch =
-        q === "" ||
-        p.name.toLowerCase().includes(q) ||
-        p.summary.toLowerCase().includes(q);
-      return matchesCategory && matchesSearch;
+    const normalizedQuery = query.trim().toLocaleLowerCase("fa");
+    return products.filter((product) => {
+      const matchesCategory = filter === "all" || product.category === filter;
+      const searchableText = `${product.name} ${product.summary}`.toLocaleLowerCase("fa");
+      return matchesCategory && (!normalizedQuery || searchableText.includes(normalizedQuery));
     });
   }, [filter, query]);
 
   return (
-    <section id="products" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-14">
-          <div className="text-xs font-bold tracking-wider text-[#8c6527] mb-3 uppercase">
-            محصولات نگین‌باکس
-          </div>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-[#1a1816]">
+    <section id="products" className="bg-white py-20 md:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 flex flex-col gap-5 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <span className="mb-3 block text-xs font-bold tracking-wider text-[#8c6527]">
+              نمونه‌کارهای تولید نگین‌باکس
+            </span>
+            <h2 className="text-3xl font-extrabold text-[#1a1816] md:text-4xl">
               مدل‌های تخت باکس نگین‌باکس
             </h2>
-            <p className="text-gray-500 text-sm max-w-md lg:text-left leading-relaxed">
-              ساخته شده با اسکلت فلزی و آهن پروفیل مستحکم، قابل سفارش در انواع
-              سایزها و متناسب با متراژ اتاق شما.
-            </p>
           </div>
+          <p className="max-w-xl text-sm leading-7 text-gray-500">
+            تخت‌ها در کارگاه نگین‌باکس و بر اساس سفارش شما ساخته می‌شوند.
+            نوع جک، ابعاد و داشتن تاج قیمت را مشخص می‌کند؛ مدل تاج و پارچه را
+            می‌توانید مطابق سلیقه‌تان انتخاب کنید، بدون هزینه اضافه.
+          </p>
         </div>
 
-        {/* Toolbar: Filters + Search */}
-        <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-10 w-full border-b border-gray-100 pb-6">
-          <div className="flex flex-wrap gap-2 w-full md:w-auto">
-            {(Object.keys(CATEGORY_LABELS) as Filter[]).map((cat) => (
+        <div className="mb-8 flex flex-col gap-4 border-b border-gray-100 pb-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap gap-2">
+            {(Object.keys(CATEGORY_LABELS) as Filter[]).map((category) => (
               <button
-                key={cat}
-                onClick={() => setFilter(cat)}
-                className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                  filter === cat
-                    ? "bg-[#1a1816] text-white shadow-md"
+                key={category}
+                type="button"
+                onClick={() => setFilter(category)}
+                aria-pressed={filter === category}
+                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  filter === category
+                    ? "bg-[#1a1816] text-white"
                     : "bg-[#f8f7f4] text-gray-600 hover:bg-gray-200"
                 }`}
               >
-                {CATEGORY_LABELS[cat]}
+                {CATEGORY_LABELS[category]}
               </button>
             ))}
           </div>
 
-          <div className="relative w-full md:w-80">
+          <label className="relative block w-full md:max-w-xs">
             <Search
-              size={16}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"
+              size={17}
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"
             />
             <input
-              type="text"
+              type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="جستجوی مدل مورد نظر..."
-              className="w-full pr-11 pl-4 py-3 bg-[#f8f7f4] border border-transparent rounded-full focus:outline-none focus:border-[#c9a76a] focus:bg-white transition-colors text-sm"
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="جستجوی مدل..."
+              aria-label="جستجوی مدل‌های تخت باکس"
+              className="w-full rounded-full border border-transparent bg-[#f8f7f4] py-3 pl-4 pr-11 text-sm outline-none transition-colors focus:border-[#c9a76a] focus:bg-white"
             />
-          </div>
+          </label>
         </div>
 
-        {/* Grid */}
         {filteredProducts.length === 0 ? (
-          <div className="text-center py-24 bg-[#f8f7f4] rounded-2xl">
-            <p className="text-gray-500 mb-4 font-medium">
-              مدلی با نام جستجو شده پیدا نشد.
+          <div className="rounded-2xl bg-[#f8f7f4] py-16 text-center">
+            <p className="mb-4 font-medium text-gray-500">
+              مدلی با این مشخصات پیدا نشد.
             </p>
             <button
+              type="button"
               onClick={() => {
                 setQuery("");
                 setFilter("all");
               }}
-              className="px-6 py-2.5 bg-[#1a1816] text-white rounded-full text-sm hover:bg-[#8c6527] transition-colors"
+              className="rounded-full bg-[#1a1816] px-6 py-2.5 text-sm text-white transition-colors hover:bg-[#8c6527]"
             >
-              مشاهده تمام مدل‌ها
+              نمایش همه مدل‌ها
             </button>
           </div>
         ) : (
           <motion.div
             layout
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7"
           >
             <AnimatePresence mode="popLayout">
-              {filteredProducts.map((p) => (
+              {filteredProducts.map((product) => (
                 <motion.article
-                  key={p.id}
+                  key={product.id}
                   layout
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  onClick={() => setSelectedProduct(p)}
-                  className="group bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300 flex flex-col cursor-pointer"
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.25 }}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#eeeae2] bg-white transition-shadow hover:shadow-lg"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#f8f7f4]">
                     <img
-                      src={p.image}
-                      alt={p.imageAlt}
+                      src={product.image}
+                      alt={product.imageAlt}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    {p.mediaTag && (
-                      <span
-                        className={`absolute top-3 right-3 px-3 py-1.5 rounded-md text-xs font-bold backdrop-blur-md ${
-                          p.mediaTagClass === "tag-bronze"
-                            ? "bg-[#8c6527]/90 text-white"
-                            : p.mediaTagClass === "tag-dark"
-                              ? "bg-[#1a1816]/90 text-white"
-                              : "bg-white/90 text-[#1a1816] shadow-sm"
-                        }`}
-                      >
-                        {p.mediaTag}
+                    {product.mediaTag && (
+                      <span className="absolute right-3 top-3 rounded-md bg-white/90 px-3 py-1.5 text-xs font-bold text-[#1a1816] shadow-sm backdrop-blur">
+                        {product.mediaTag}
                       </span>
                     )}
                   </div>
-
-                  <div className="p-6 flex flex-col flex-grow">
-                    <div className="flex justify-between items-center text-[11px] font-bold text-gray-400 mb-3 uppercase tracking-wider">
-                      <span>{p.categoryLabel}</span>
-                      <span>{p.metaIndicator}</span>
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="mb-3 flex items-center justify-between gap-3 text-[11px] font-bold text-gray-400">
+                      <span>{product.categoryLabel}</span>
+                      <span>{product.metaIndicator}</span>
                     </div>
-
-                    <h3 className="font-bold text-lg text-[#1a1816] mb-3">
-                      {p.name}
+                    <h3 className="mb-2 text-lg font-bold text-[#1a1816]">
+                      {product.name}
                     </h3>
-
-                    <p className="text-sm text-gray-500 leading-relaxed mb-6 flex-grow">
-                      {p.summary}
+                    <p className="mb-5 flex-1 text-sm leading-7 text-gray-500">
+                      {product.summary}
                     </p>
-
-                    <a
-                      href={buildWhatsappUrl(p.whatsappMessage)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center justify-between w-full border border-gray-200 text-[#1a1816] px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-[#1a1816] hover:text-white hover:border-[#1a1816] transition-colors duration-300"
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProduct(product)}
+                      className="inline-flex w-full items-center justify-between rounded-xl border border-gray-200 px-4 py-3 text-sm font-medium text-[#1a1816] transition-colors hover:border-[#1a1816] hover:bg-[#1a1816] hover:text-white"
                     >
-                      استعلام قیمت و سفارش
+                      مشاهده جزئیات و سفارش
                       <ArrowLeft size={16} />
-                    </a>
+                    </button>
                   </div>
                 </motion.article>
               ))}
             </AnimatePresence>
           </motion.div>
         )}
+
+        <div className="mt-10 flex justify-center">
+          <a
+            href="#price-configurator"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#1a1816] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#8c6527]"
+          >
+            انتخاب مشخصات و مشاهده قیمت
+            <ArrowDownLeft size={17} />
+          </a>
+        </div>
       </div>
 
-      {/* Modal */}
       <AnimatePresence>
         {selectedProduct && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
             onClick={() => setSelectedProduct(null)}
+            role="presentation"
           >
             <motion.div
-              initial={{ scale: 0.95, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 20 }}
-              onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl"
+              initial={{ opacity: 0, scale: 0.97, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 16 }}
+              onClick={(event) => event.stopPropagation()}
+              className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="selected-product-title"
             >
               <button
+                type="button"
                 onClick={() => setSelectedProduct(null)}
-                className="absolute top-4 left-4 z-10 bg-white/80 backdrop-blur-md rounded-full p-2 shadow-sm hover:bg-white transition-colors"
-                aria-label="بستن"
+                className="absolute left-4 top-4 z-10 rounded-full bg-white/90 p-2 shadow transition-colors hover:bg-white"
+                aria-label="بستن جزئیات"
               >
                 <X size={20} />
               </button>
-
-              <div className="grid md:grid-cols-2 gap-0">
-                <div className="bg-[#f8f7f4] aspect-square md:aspect-auto">
+              <div className="grid md:grid-cols-2">
+                <div className="aspect-square bg-[#f8f7f4] md:aspect-auto">
                   <img
                     src={selectedProduct.image}
                     alt={selectedProduct.imageAlt}
-                    className="w-full h-full object-cover"
+                    className="h-full w-full object-cover"
                   />
                 </div>
-
-                <div className="p-8 md:p-10 flex flex-col justify-center">
-                  <span className="text-[11px] font-bold text-[#8c6527] bg-[#f8f7f4] px-3 py-1.5 rounded-md uppercase tracking-wider inline-block mb-4 self-start">
-                    مشخصات فنی و متریال
+                <div className="flex flex-col justify-center p-7 md:p-10">
+                  <span className="mb-4 self-start rounded-md bg-[#f8f7f4] px-3 py-1.5 text-xs font-bold text-[#8c6527]">
+                    {selectedProduct.categoryLabel}
                   </span>
-                  <h3 className="text-2xl md:text-3xl font-extrabold text-[#1a1816] mb-4">
+                  <h3
+                    id="selected-product-title"
+                    className="mb-4 text-2xl font-extrabold text-[#1a1816] md:text-3xl"
+                  >
                     {selectedProduct.name}
                   </h3>
-                  <p className="text-gray-500 text-sm leading-relaxed mb-8">
+                  <p className="mb-7 text-sm leading-8 text-gray-500">
                     {selectedProduct.summary}
                   </p>
-
-                  <div className="bg-[#f8f7f4] rounded-xl p-5 mb-8 space-y-4 text-sm">
-                    <div className="flex justify-between gap-4 border-b border-gray-200/50 pb-3">
-                      <span className="text-gray-500">ابعاد قابل سفارش:</span>
-                      <span className="text-[#1a1816] font-medium text-left">
-                        ۹۰، ۱۲۰، ۱۴۰، ۱۶۰ و ۱۸۰ سانتی‌متر
-                      </span>
-                    </div>
-                    <div className="flex justify-between gap-4 border-b border-gray-200/50 pb-3">
-                      <span className="text-gray-500">جنس بدنه و اسکلت:</span>
-                      <span className="text-[#1a1816] font-medium text-left">
-                        اسکلت فلزی با آهن پروفیل مقاوم
-                      </span>
+                  <div className="mb-7 space-y-3 rounded-xl bg-[#f8f7f4] p-5 text-sm">
+                    <div className="flex justify-between gap-4">
+                      <span className="text-gray-500">دسته‌بندی</span>
+                      <span className="font-medium text-[#1a1816]">{selectedProduct.categoryLabel}</span>
                     </div>
                     <div className="flex justify-between gap-4">
-                      <span className="text-gray-500">سیستم بازشو:</span>
-                      <span className="text-[#1a1816] font-medium text-left">
-                        جک هیدرولیکی نرم و بی‌صدا
-                      </span>
+                      <span className="text-gray-500">ویژگی</span>
+                      <span className="font-medium text-[#1a1816]">{selectedProduct.metaIndicator}</span>
                     </div>
                   </div>
-
                   <a
                     href={buildWhatsappUrl(selectedProduct.whatsappMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full bg-[#1a1816] text-white py-3.5 rounded-xl hover:bg-[#8c6527] transition-colors duration-300 font-medium"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1a1816] py-3.5 font-medium text-white transition-colors hover:bg-[#8c6527]"
                   >
-                    مشاوره و استعلام در واتساپ
+                    مشاوره و سفارش در واتساپ
+                    <ArrowLeft size={17} />
                   </a>
                 </div>
               </div>
