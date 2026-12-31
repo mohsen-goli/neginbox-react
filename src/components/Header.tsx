@@ -50,7 +50,7 @@ export default function Header() {
   return (
     <>
       {/* Top Bar */}
-      <div className="hidden md:block bg-[#1a1816] text-white/80 text-xs py-2">
+      <div className="top-bar hidden md:block bg-[#1a1816] text-white/80 text-xs py-2">
         <div className="container mx-auto px-4 flex justify-between items-center">
           <span>تولیدی نگین‌باکس | {CONTACT.address}</span>
           <a
@@ -66,13 +66,13 @@ export default function Header() {
 
       {/* Header */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
+        className={`navbar site-navbar sticky top-0 z-50 transition-all duration-300 ${
           isScrolled
             ? "bg-white/95 backdrop-blur-md shadow-md py-2"
             : "bg-white py-4"
         }`}
       >
-        <div className="container mx-auto px-4 flex items-center justify-between gap-4">
+        <div className="navbar-container container mx-auto px-4 flex items-center justify-between gap-4">
           {/* Logo (فقط عکس) */}
           <a
             href="#"
@@ -90,12 +90,12 @@ export default function Header() {
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav className="nav-links hidden lg:flex items-center gap-6">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm text-[#1a1816] hover:text-[#8c6527] transition-colors relative group"
+                className="nav-item text-sm text-[#1a1816] hover:text-[#8c6527] transition-colors relative group"
               >
                 {link.label}
                 <span className="absolute -bottom-1 right-0 w-0 h-0.5 bg-[#8c6527] transition-all duration-300 group-hover:w-full" />

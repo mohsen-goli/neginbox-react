@@ -6,11 +6,11 @@ import HeroCarousel from "./HeroCarousel";
 
 export default function Hero() {
   return (
-    <section className="relative pt-12 pb-20 md:pt-20 md:pb-24 bg-[#f8f7f4] overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+    <section className="hero-section relative pt-12 pb-20 md:pt-20 md:pb-24 bg-[#f8f7f4] overflow-hidden">
+      <div className="container max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="hero-grid grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           {/* متن سمت راست */}
-          <div className="text-center lg:text-right order-2 lg:order-1">
+          <div className="hero-copy text-center lg:text-right order-2 lg:order-1">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -24,10 +24,10 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#1a1816] leading-[1.3] mb-5"
+              className="hero-heading text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#1a1816] leading-[1.3] mb-5"
             >
               تخت باکس فلزی نگین‌باکس
-              <span className="block text-[#8c6527] mt-2 font-serif italic font-medium text-2xl md:text-3xl lg:text-4xl">
+              <span className="highlight-serif block text-[#8c6527] mt-2 font-serif italic font-medium text-2xl md:text-3xl lg:text-4xl">
                 تولید و سفارش مستقیم
               </span>
             </motion.h1>
@@ -36,7 +36,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-gray-500 text-sm md:text-base leading-relaxed mb-8 max-w-md mx-auto lg:mx-0"
+              className="hero-lead text-gray-500 text-sm md:text-base leading-relaxed mb-8 max-w-md mx-auto lg:mx-0"
             >
               تخت‌های باکس‌دار نگین‌باکس با طراحی زیبا و اسکلت فلزی از جنس آهن
               پروفیل، به شما کمک می‌کنند از تمام متراژ زیر تخت مانند یک کمد
@@ -47,7 +47,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start"
+              className="hero-actions-row flex flex-col sm:flex-row gap-3 justify-center lg:justify-start"
             >
               <a
                 href="#products"
@@ -67,7 +67,7 @@ export default function Hero() {
           </div>
 
           {/* اسلایدر سمت چپ */}
-          <div className="relative order-1 lg:order-2 flex justify-center w-full">
+          <div className="hero-visual-col relative order-1 lg:order-2 flex justify-center w-full">
             <HeroCarousel />
           </div>
         </div>
@@ -77,7 +77,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="mt-16 pt-6 border-t border-gray-200/60 grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-right"
+          className="hero-metrics mt-16 pt-6 border-t border-gray-200/60 grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-right"
         >
           {[
             { title: "متراژ مفید", desc: "استفاده کامل از فضای زیر تخت" },
