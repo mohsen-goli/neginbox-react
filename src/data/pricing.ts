@@ -19,39 +19,38 @@ export const BED_SIZES: { value: BedSize; label: string }[] = [
 export const FABRICS = ["ژاسمین", "رویال", "کاپریس", "الماس", "مازراتی", "پورشه"] as const;
 export type Fabric = (typeof FABRICS)[number];
 
-export type Crown = "none" | "standard" | "tall" | "winged" | "studded";
-export const CROWNS: { value: Crown; label: string; extra: number }[] = [
-  { value: "none", label: "بدون تاج", extra: 0 },
-  { value: "standard", label: "تاج استاندارد", extra: 0 },
-  { value: "tall", label: "تاج بلند (ارتفاع ۱۴۰)", extra: 3_500_000 },
-  { value: "winged", label: "تاج بالدار", extra: 4_000_000 },
-  { value: "studded", label: "تاج لمسه میخ‌کوب", extra: 3_000_000 },
+export type CrownStyle = "standard" | "tall" | "winged" | "studded";
+export const CROWN_STYLES: { value: CrownStyle; label: string }[] = [
+  { value: "standard", label: "تاج استاندارد" },
+  { value: "tall", label: "تاج بلند (ارتفاع ۱۴۰)" },
+  { value: "winged", label: "تاج بالدار" },
+  { value: "studded", label: "تاج لمسه میخ‌کوب" },
 ];
 
-const PRICES: Record<BedType, Record<BedSize, { withoutCrown: number; withStandardCrown: number }>> = {
+type PriceRow = { withoutCrown: number; withCrown: number };
+
+const PRICES: Record<BedType, Record<BedSize, PriceRow>> = {
   lift: {
-    "80-90": { withoutCrown: 32_000_000, withStandardCrown: 41_200_000 },
-    "100-120": { withoutCrown: 35_500_000, withStandardCrown: 46_700_000 },
-    "140": { withoutCrown: 39_200_000, withStandardCrown: 52_600_000 },
-    "160-single": { withoutCrown: 50_400_000, withStandardCrown: 66_500_000 },
-    "160-double": { withoutCrown: 61_600_000, withStandardCrown: 77_800_000 },
-    "180-double": { withoutCrown: 62_700_000, withStandardCrown: 80_500_000 },
+    "80-90": { withoutCrown: 32_000_000, withCrown: 41_200_000 },
+    "100-120": { withoutCrown: 35_500_000, withCrown: 46_700_000 },
+    "140": { withoutCrown: 39_200_000, withCrown: 52_600_000 },
+    "160-single": { withoutCrown: 50_400_000, withCrown: 66_500_000 },
+    "160-double": { withoutCrown: 61_600_000, withCrown: 77_800_000 },
+    "180-double": { withoutCrown: 62_700_000, withCrown: 80_500_000 },
   },
   fixed: {
-    "80-90": { withoutCrown: 20_000_000, withStandardCrown: 29_200_000 },
-    "100-120": { withoutCrown: 23_000_000, withStandardCrown: 34_000_000 },
-    "140": { withoutCrown: 26_400_000, withStandardCrown: 40_500_000 },
-    "160-single": { withoutCrown: 33_600_000, withStandardCrown: 50_000_000 },
-    "160-double": { withoutCrown: 40_000_000, withStandardCrown: 55_800_000 },
-    "180-double": { withoutCrown: 41_000_000, withStandardCrown: 58_800_000 },
+    "80-90": { withoutCrown: 20_000_000, withCrown: 29_200_000 },
+    "100-120": { withoutCrown: 23_000_000, withCrown: 34_000_000 },
+    "140": { withoutCrown: 26_400_000, withCrown: 40_500_000 },
+    "160-single": { withoutCrown: 33_600_000, withCrown: 50_000_000 },
+    "160-double": { withoutCrown: 40_000_000, withCrown: 55_800_000 },
+    "180-double": { withoutCrown: 41_000_000, withCrown: 58_800_000 },
   },
 };
 
-export function calculatePrice(type: BedType, size: BedSize, crown: Crown): number {
+export function calculatePrice(type: BedType, size: BedSize, hasCrown: boolean): number {
   const row = PRICES[type][size];
-  if (crown === "none") return row.withoutCrown;
-  const upgrade = CROWNS.find((item) => item.value === crown)?.extra ?? 0;
-  return row.withStandardCrown + upgrade;
+  return hasCrown ? row.withCrown : row.withoutCrown;
 }
 
 export function formatToman(amount: number): string {
